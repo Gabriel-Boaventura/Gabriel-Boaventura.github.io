@@ -175,16 +175,39 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.9r
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 h2.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+
+.shp{position:absolute;width:var(--s);height:var(--s);border:2px solid var(--c);border-radius:28%;opacity:.55;pointer-events:none;animation:fly var(--t) ease-in-out infinite alternate,rot calc(var(--t)*1.6) linear infinite}
+.shp.o{border-radius:50%}
+@keyframes fly{to{translate:3.5rem -4rem}}
+@keyframes rot{to{rotate:360deg}}
+.btn.main{position:relative;overflow:hidden}
+.btn.main::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:140%}}
+.pic{translate:0 var(--py,0px)}
+.pic::after{animation:spin 40s linear infinite reverse}
+.pic img{animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 30px -8px var(--a1)}to{box-shadow:0 0 64px 4px var(--a2)}}
+.rv.l:not(.in){transform:translateX(-56px)}
+.rv.r:not(.in){transform:translateX(56px)}
+.rv.z:not(.in){transform:scale(.9)}
+.chips.in span{animation:bob 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.35s)}
+@keyframes bob{50%{translate:0 -6px}}
+h1 .c{cursor:default;transition:color .2s}
+h1 .c:hover{color:var(--a2)}
+.sp{position:fixed;left:0;top:0;width:.5rem;height:.5rem;border-radius:50%;pointer-events:none;z-index:65}
+#mo{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:none;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:center;width:max-content;max-width:92vw;background:var(--surface);color:var(--ink);border:1px solid var(--a2);padding:.8rem 1rem;border-radius:1rem;box-shadow:0 20px 50px -20px #000;font-size:.92rem}
+#mo.on{display:flex}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .rv,.hi,h1 .c,.code .l,.chips span{opacity:1;transform:none}
+  :root:not([data-motion="on"]){scroll-behavior:auto}
+  :root:not([data-motion="on"]) *,:root:not([data-motion="on"]) *::before,:root:not([data-motion="on"]) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  :root:not([data-motion="on"]) :is(.rv,.hi,h1 .c,.code .l,.chips span){opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 <div id="bar"></div><div id="cur" aria-hidden="true"></div><div id="msg" role="status"></div>
 <button id="up" aria-label="Voltar ao topo">↑</button>
+<div id="mo" role="region" aria-label="Aviso sobre animações"><span>Seu aparelho está com animações reduzidas, por isso o site aparece parado.</span><button class="btn main" id="mo-on" type="button" style="padding:.5rem 1rem;cursor:pointer;font:inherit">Ativar animações</button><button class="copy" id="mo-x" type="button" style="margin:0">Agora não</button></div>
 <nav><div class="wrap">
   <a class="logo" href="#topo" aria-label="Início">GB</a>
   <div class="links">
@@ -202,6 +225,12 @@ h2.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 <header class="hero" id="topo">
   <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="gb" aria-hidden="true"></div>
+  <i class="shp" style="left:6%;top:26%;--s:2.6rem;--t:11s;--c:var(--a1)"></i>
+  <i class="shp o" style="left:44%;top:12%;--s:1.6rem;--t:8s;--c:var(--a2)"></i>
+  <i class="shp" style="left:52%;bottom:14%;--s:3.2rem;--t:13s;--c:var(--a3)"></i>
+  <i class="shp o" style="left:3%;bottom:18%;--s:3.8rem;--t:15s;--c:var(--a2)"></i>
+  <i class="shp" style="right:6%;top:14%;--s:2rem;--t:9s;--c:var(--a3)"></i>
+  <i class="shp o" style="right:30%;bottom:8%;--s:1.3rem;--t:7s;--c:var(--a1)"></i>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="wrap hero-g">
     <div>
@@ -266,8 +295,8 @@ h2.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
       <span class="tag">Projeto principal, TCC do técnico</span>
       <h3>SGIPP</h3>
       <p>Sistema de gerenciamento de pedidos com pagamento por PIX via Mercado Pago, feito para negócios de comida e produtos que querem vender mais e ser vistos por mais gente.</p>
-      <p><b>Minha parte:</b> O back-end e a API foram a minha especialidade nesse sistema. Minha dupla ficou responsável pelo front-end e das conversas com os clientes para entender o que o sistema precisava.</p>
-      <p><b>O que mais me orgulha:</b> Foi o meu primeiro grnade projeto, e o pagamento funcionou como eu queria. O sistema mostra o QR Code do PIX e, quando o cliente paga, o administrador recebe uma notificação.</p>
+      <p><b>Minha parte:</b> A minha parte nesse projeto foi o back-end e a API. Minha dupla ficou responsável pelo front-end e das conversas com os clientes para entender o que o sistema precisava.</p>
+      <p><b>O que mais me orgulha:</b> Foi meu primeiro projeto grande, e o pagamento funcionou como eu queria. O sistema mostra o QR Code do PIX e, quando o cliente paga, o administrador recebe uma notificação.</p>
       <div class="stack"><span>PHP</span><span>MySQL</span><span>API</span><span>PIX com Mercado Pago</span></div>
       <a class="btn main mag" href="https://github.com/Gabriel-Boaventura/sgipp-padaria" target="_blank" rel="noopener">Ver código no GitHub</a>
     </div>
@@ -309,9 +338,11 @@ h2.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 
 <script>
 const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)];
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine=matchMedia('(pointer:fine)').matches;
 const root=document.documentElement;
+let rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sysRm=rm;
+try{if(localStorage.getItem('gb-motion')==='on'){rm=false;root.dataset.motion='on'}}catch(e){}
+const fine=matchMedia('(pointer:fine)').matches;
 function say(t){const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>m.classList.remove('on'),2200)}
 
 /* paleta salva */
@@ -422,7 +453,7 @@ if(fine&&!rm){
   function place(t){
     const R=pic.offsetWidth*.64;
     os.forEach((o,i)=>{
-      const a=t*.5+i*Math.PI*2/n, s=Math.sin(a);
+      const a=t*.7+i*Math.PI*2/n, s=Math.sin(a);
       o.style.transform='translate(-50%,-50%) translate('+(Math.cos(a)*R)+'px,'+(s*R*.45)+'px) scale('+(.88+.16*(s+1)/2)+')';
       o.style.zIndex=s>0?2:0;
     });
@@ -464,7 +495,7 @@ function size(){
   const r=cv.parentElement.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
   W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
   const n=Math.round(Math.min(95,W*H/15000));
-  P=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.7+.8,c:i%3}));
+  P=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*1.7+.8,c:i%3}));
 }
 function draw(){
   cx.clearRect(0,0,W,H);
@@ -492,6 +523,42 @@ cv.parentElement.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-999});
 addEventListener('resize',()=>{size();if(rm)draw()});
 readColors();size();draw();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',readColors);
+
+/* mais movimento */
+(function(){
+  if(sysRm&&!root.dataset.motion)$('#mo').classList.add('on');
+  $('#mo-on').onclick=()=>{try{localStorage.setItem('gb-motion','on')}catch(e){} location.reload()};
+  $('#mo-x').onclick=()=>$('#mo').classList.remove('on');
+  if(rm)return;
+  const letters=$$('#nome .c');
+  letters.forEach(c=>c.addEventListener('animationend',()=>{c.style.animation='none';c.style.opacity=1;c.style.transform='none'}));
+  setInterval(()=>letters.forEach((c,i)=>c.animate([{transform:'translateY(0)'},{transform:'translateY(-12px) rotate(-4deg)'},{transform:'translateY(0)'}],{duration:650,delay:i*45,easing:'ease-in-out'})),5000);
+  $$('.tl li').forEach((e,i)=>e.classList.add(i%2?'r':'l'));
+  $('.code').classList.add('r'); $('.feat').classList.add('z');
+  const chars='01<>/{}#$%';
+  function scr(el){const t=el.textContent;let f=0;const id=setInterval(()=>{el.textContent=[...t].map((ch,i)=>ch===' '||i<f/2?ch:chars[Math.random()*chars.length|0]).join('');if(++f>t.length*2+2){el.textContent=t;clearInterval(id)}},35)}
+  const hs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scr(e.target);hs.unobserve(e.target)}}),{threshold:.6});
+  $$('h2').forEach(x=>hs.observe(x));
+  const aur=$('.aur'), pic=$('#pic'), anims=[...$('#r1').getAnimations(),...$('#r2').getAnimations()];
+  let ly=scrollY, v=0;
+  (function f(){
+    const y=scrollY; v+=(Math.abs(y-ly)-v)*.12; ly=y;
+    const k=1+Math.min(v*.25,6); anims.forEach(a=>a.playbackRate=k);
+    aur.style.transform='translateY('+(y*.22)+'px)';
+    pic.style.setProperty('--py',(-y*.06)+'px');
+    requestAnimationFrame(f);
+  })();
+  if(fine){
+    let last=0;
+    addEventListener('mousemove',e=>{
+      const n=performance.now(); if(n-last<45)return; last=n;
+      const s=document.createElement('i'); s.className='sp';
+      s.style.background=['var(--a1)','var(--a2)','var(--a3)'][Math.random()*3|0];
+      s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px'; document.body.appendChild(s);
+      s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:.9},{transform:'translate(calc(-50% + '+((Math.random()-.5)*40)+'px),calc(-50% + '+(20+Math.random()*30)+'px)) scale(0)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>s.remove();
+    });
+  }
+})();
 </script>
 </body>
 </html>
